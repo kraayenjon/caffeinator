@@ -23,7 +23,16 @@ rm -rf "$TMP"
 
 codesign --force --sign - "$APP" >/dev/null 2>&1 || true
 
-if [ "${1:-}" = "--zip" ]; then
+if [ "${1:-}" = "--release" ]; then
+	# Developer ID signed + notarized by Apple, so macOS opens it with no warning.
+	# Needs ~/.config/apple-signing/. Makes Caffeinator.zip (the GitHub release asset).
+	SIGNING="${APPLE_SIGNING:-$HOME/.config/apple-signing}"
+	"$SIGNING/release.sh" "$APP" Caffeinator.dmg "" Caffeinator
+	rm -f Caffeinator.zip Caffeinator.dmg
+	ditto -c -k --keepParent "$APP" Caffeinator.zip
+	echo "Built notarized $APP and Caffeinator.zip"
+	echo "Publish: gh release upload v<version> Caffeinator.zip --clobber -R kraayenjon/caffeinator"
+elif [ "${1:-}" = "--zip" ]; then
 	rm -f Caffeinator.zip
 	ditto -c -k --keepParent "$APP" Caffeinator.zip
 	echo "Built $APP and Caffeinator.zip"

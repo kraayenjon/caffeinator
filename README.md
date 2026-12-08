@@ -35,17 +35,10 @@ Keep the Mac ventilated when you run it with the lid closed.
 
 ## Install the downloaded app
 
-The app is not signed with an Apple Developer ID, so macOS warns you the first time.
+The release is signed with an Apple Developer ID and notarized by Apple, so macOS opens it with no warning.
 
 1. Unzip `Caffeinator.zip` and drag `Caffeinator.app` into **Applications**.
-2. Double-click it. macOS says it cannot verify the developer. Click **Done**.
-3. Open **System Settings → Privacy & Security**, scroll down, click **Open Anyway** next to Caffeinator, and enter your password.
-
-Or, in Terminal:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/Caffeinator.app
-```
+2. Double-click it. The mascot shows up in the menu bar.
 
 ## Build from source
 
@@ -53,7 +46,8 @@ Needs macOS 13+ and the Command Line Tools (`xcode-select --install`).
 
 ```sh
 ./build.sh          # builds Caffeinator.app (universal: Apple Silicon + Intel)
-./build.sh --zip    # also writes Caffeinator.zip for a release
+./build.sh --zip    # also writes Caffeinator.zip (ad hoc signed)
+./build.sh --release  # Developer ID signed + notarized Caffeinator.zip (maintainer only)
 ```
 
 A Mac you build on yourself does not show the Gatekeeper warning.
